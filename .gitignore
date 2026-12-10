@@ -1,0 +1,10 @@
+# Dependencies
+**/node_modules/
+
+# Environment files may contain secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local public Mapbox token configuration
+node_mariadb/public/js/mapbox-config.js

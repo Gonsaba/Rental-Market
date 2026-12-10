@@ -1,0 +1,45 @@
+{
+  "name": "node_mariadb",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "jest",
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^1.16.6",
+    "axios": "^1.7.3",
+    "bcryptjs": "^2.4.3",
+    "bootstrap5-toggle": "^5.1.1",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.0",
+    "geolib": "^3.3.4",
+    "googleapis": "^153.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mariadb": "^3.3.1",
+    "mdb-ui-kit": "^9.0.0",
+    "nodemailer": "^7.0.5",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  },
+  "description": "\"# RentalMarket\" \r \"# RentalMarket\"",
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gonsaba/RentalMarket.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Gonsaba/RentalMarket/issues"
+  },
+  "homepage": "https://github.com/Gonsaba/RentalMarket#readme"
+}

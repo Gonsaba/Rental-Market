@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" id="htmlPage">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mapbox.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap DarkMmode Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/css/bs-darkmode.min.css" rel="stylesheet">
+    <link rel="icon" href="/img/logo_icon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- MapBox -->
+    <script id="search-js"
+            defer=""
+            src="https://api.mapbox.com/search-js/v1.1.0/web.js"></script>
+
+    <!-- Material Design -->
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-secundary: #02A046;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-primary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+
+</head>
+
+<body class="body-home">
+    <!-- Cabecera -->
+    <div class="header" id="header">
+        <!-- Logo a la izquierda -->
+        <div id="logo">
+            <img src="/img/logo.png" width="60" height="60"
+                 alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+
+        <!-- Contenedor central para el título -->
+        <div class="title-container">
+            <p class="title fs-1 fw-bold">Rental Market</p>
+        </div>
+
+        <!-- Toggle para cambiar tema -->
+        <div class="toggle" id="checkbox">
+            <input type="checkbox" checked data-toggle="toggle" data-style="ios" data-width="60" data-height="45"
+                   data-onstyle="outline-success" data-offstyle="outline-secondary"
+                   data-onlabel="<span class='material-symbols-outlined'>light_mode</span>"
+                   data-offlabel="<span class='material-symbols-outlined'>dark_mode</span>" />
+        </div>
+
+        <!-- Perfil a la derecha -->
+        <div class="user-info">
+            <span id="user-name"></span>
+            <span hidden id="user-id"></span>
+            <img src="/img/user_avatar.png"
+                 alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+            <span class="material-symbols-outlined" id="chevron-down">keyboard_arrow_down</span>
+        </div>
+    </div>
+
+
+    <!-- POPUP PROFILE -->
+    <div class="popup" id="configuration-popup" style="display: none; top: 340.122px; left: 380.903px;">
+        <div class="popup-content">
+            <div class="boton-modal">
+                <label class="popup-trigger d-flex justify-content-between" id="trigger-preferencia" data-popup="pref">
+                    Preferencias
+                    <span class="material-symbols-outlined ml-auto">star</span>
+                </label>
+                <label class="popup-trigger d-flex justify-content-between" id="trigger-profile" data-popup="profile">
+                    Perfil
+                    <span class="material-symbols-outlined ml-auto">person</span>
+                </label>
+                <label class="popup-trigger d-flex justify-content-between" id="trigger-politica" data-popup="politica">
+                    Política
+                    <span class="material-symbols-outlined ml-auto">policy</span>
+                </label>
+                <label class="popup-trigger d-flex justify-content-between" id="trigger-logout" data-popup="logout">
+                    Salir
+                    <span class="material-symbols-outlined ml-auto">exit_to_app</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- UBICACIONES -->
+    <div class="mylocations">
+
+        <!-- CABECERA -->
+        <div class="top-bar">
+            <h2>Mis ubicaciones</h2>
+            <div class="location-info popup-trigger" id="trigger-location">
+                <span class="material-symbols-outlined">add</span>
+                <span>Añadir ubicación</span>
+            </div>
+        </div>
+
+        <!-- MODAL CREAR UBICACION-->
+        <div class="modal" id="modal-location">
+            <div class="modal-content">
+                <h2 id="modal-location-title" style="font-weight: bold;">Añadir ubicación</h2>
+
+                <form id="address-form" class="mapbox flex flex--column" style="width: 100%">
+
+                    <!-- address-name -->
+                    <label class="txt-s txt-bold color-gray mb3">Nombre</label>
+                    <input class="input mb12"
+                           id="address-name"
+                           autocomplete="address-name"
+                           name="address-name" />
+
+                    <!-- address-line1 with search icon -->
+                    <label class="txt-s txt-bold color-gray mb3">Dirección</label>
+                    <div class="relative color-gray">
+                        <input class="input mb12"
+                               id="address-line1"
+                               autocomplete="address-line1"
+                               name="address-line1"
+                               required="" />
+                        <svg class="absolute"
+                             viewBox="0 0 18 18"
+                             xml:space="preserve"
+                             width="20"
+                             height="20"
+                             fill="currentColor"
+                             style="top: 8px; right: 8px">
+                        <path d="M7.4 2.5c-2.7 0-4.9 2.2-4.9 4.9s2.2 4.9 4.9 4.9c1 0 1.8-.2 2.5-.8l3.7 3.7c.2.2.4.3.8.3.7 0 1.1-.4 1.1-1.1 0-.3-.1-.5-.3-.8L11.4 10c.4-.8.8-1.6.8-2.5.1-2.8-2.1-5-4.8-5zm0 1.6c1.8 0 3.2 1.4 3.2 3.2s-1.4 3.2-3.2 3.2-3.3-1.3-3.3-3.1 1.4-3.3 3.3-3.3z"></path>
+                        </svg>
+                    </div>
+
+                    <!-- minimap for visual confirmation-->
+                    <div id="minimap-container"
+                         class="none h180 wfull relative mt18 mb18"></div>
+
+                    <!-- continue button -->
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel"
+                                            data-target="modal-location">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept" id="submit-location"
+                                          data-target="modal-location">Añadir</md-filled-button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- LISTA DE UBICACIONES-->
+        <div class="locations">
+
+            <!-- UBICACIÓN 1-->
+            <div class="location-box">
+                <div class="location-header">
+                    <h3 class="loc-name">Nombre Ubicación 1</h3>
+                    <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                    <p class="loc-id" data-id="${locationId}"></p>
+                </div>
+                <p class="address">Dirección Ubicación 1</p>
+            </div>
+
+            <!-- POPUP OPCIONES -->
+            <div class="popup" id="opt-loc">
+                <div class="popup-content">
+                    <div class="boton-modal">
+                        <label class="popup-trigger" id="trigger-location-edit" data-popup="edit">
+                            Editar<span class="material-symbols-outlined edit">edit</span>
+                        </label>
+                        <label class="popup-trigger" id="trigger-location-delete" data-popup="delete">
+                            Borrar<span class="material-symbols-outlined delete">delete</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPCIÓN DELETE UBI -->
+            <div class="modal" id="modal-location-delete">
+                <div class="modal-content">
+                    <span class="material-symbols-outlined">delete</span>
+                    <h3>Borrar Ubicación</h3>
+                    <p>¿Estás seguro(a) de que deseas borrar la ubicación?</p>
+                    <p id="loc-id-delete" style="display: none;"></p>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel"
+                                            data-target="modal-location-delete">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept" id="delete-location"
+                                          data-target="modal-location-delete">Borrar</md-filled-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="mylists">
+
+        <!-- CABECERA -->
+        <div class="top-bar">
+            <h2>Mis listas</h2>
+            <div class="list-info popup-trigger" id="trigger-list">
+                <span class="material-symbols-outlined">add</span>
+                <span>Añadir lista</span>
+            </div>
+        </div>
+
+        <!-- MODAL CREAR LISTA-->
+        <div class="modal" id="modal-list">
+            <div class="modal-content">
+                <h2 style="font-weight: bold;">Añadir lista</h2>
+                <!-- <md-filled-tonal-button id="add-product-btn" class="btn-add">+ Añadir producto</md-filled-tonal-button> -->
+                <form id="product-list-form">
+                    <div class="list-header-left">
+                        <h3>
+                            <input type="text" id="nombreList" name="nombreList" placeholder="Nombre para tu lista"
+                                   required>
+                        </h3>
+                        <div class="articulos">
+                            <h3><span id="totalList" class="item-count"></span></h3>
+                            <h3 class="texto">artículos</h3>
+                        </div>
+                    </div>
+                    <table id="product-table">
+                        <thead>
+                            <tr>
+                                <th class="nombre">Nombre</th>
+                                <th class="unidades">Unidades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="product-row">
+                                <td class="nombre">
+                                    <input type="text" class="autocomplete" name="name" list="product-suggestions">
+                                    <datalist id="product-suggestions"></datalist>
+                                </td>
+                                <td class="unidades">
+                                    <input type="number" name="units" value="1">
+                                </td>
+                                <td class="close">
+                                    <span class="material-symbols-outlined">close</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="list-info btn-add" id="add-product-btn">
+                        <span class="material-symbols-outlined">add</span>
+                        <span>Añadir producto</span>
+                    </div>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel"
+                                            data-target="modal-list">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept" id="submit-list"
+                                          data-target="modal-list">Aceptar</md-filled-button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- LISTA DE LISTAS -->
+        <div class="lists">
+            <!-- LISTA 1 -->
+            <div class="list-box">
+                <div class="list-header">
+                    <div class="list-header-left">
+                        <h2 class="list-name">Lista 1</h2>
+                        <span class="item-count">4 artículos</span>
+                        <p class="list-id" data-id="${listId}"></p>
+                    </div>
+                    <div class="list-header-right">
+                        <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                        <span class="material-symbols-outlined chevron hidden popup-trigger">chevron_right</span>
+                    </div>
+                </div>
+                <table class="list-table">
+                    <thead>
+                        <tr>
+                            <th style="display: none;">ID</th>
+                            <th>Nombre</th>
+                            <th>Formato</th>
+                            <th>Unidades</th>
+                            <th>Peso / Volumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="display: none;">Dato 1</td>
+                            <td>Dato 2</td>
+                            <td>Dato 3</td>
+                            <td>Dato 4</td>
+                            <td>Dato 5</td>
+                            <td><span class="material-symbols-outlined">close</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <md-filled-button type="submit">
+                    Calcular ruta
+                </md-filled-button>
+            </div>
+
+            <!-- POPUP OPCIONES -->
+            <div class="popup" id="opt-list">
+                <div class="popup-content">
+                    <div class="boton-modal">
+                        <!--<label class="popup-trigger" id="trigger-list-share" data-popup="share">Compartir<span
+                                class="material-symbols-outlined edit">share</span></label>-->
+                        <label class="popup-trigger" id="trigger-list-edit" data-popup="edit">
+                            Editar<span class="material-symbols-outlined edit">edit</span>
+                        </label>
+                        <label class="popup-trigger" id="trigger-list-delete" data-popup="delete">
+                            Eliminar<span class="material-symbols-outlined edit">delete</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OPCIÓN EDIT LISTA -->
+        <div class="modal" id="modal-list-edit">
+            <div class="modal-content">
+                <span class="material-symbols-outlined">edit</span>
+                <h3>Editar Lista</h3>
+                <!--<label for="edit-name-list">Nombre:</label>-->
+                <input type="text" id="edit-name-list" name="edit-name-list">
+                <label for="edit-id-list" style="display: none;">ID:</label>
+                <input type="text" id="edit-id-list" style="display: none;" name="edit-id-list">
+                <table class="list-table" id="edit-product-table">
+                    <thead>
+                        <tr>
+                            <th style="display: none;">ID</th>
+                            <th class="nombre">Nombre</th>
+                            <th style="display: none;">Marca</th>
+                            <th style="display: none;">Detalles</th>
+                            <th class="unidades">Unidades</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Las filas de productos se insertarán aquí  -->
+                    </tbody>
+                </table>
+                <p id="list-id-edit" style="display: none;"></p>
+                <div class="list-info btn-add" id="edit-add-product-btn">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Añadir producto</span>
+                </div>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" class="btn-cancel"
+                                        data-target="modal-list-edit">Cancelar</md-outlined-button>
+                    <md-filled-button type="submit" class="btn-accept" id="edit-list"
+                                      data-target="modal-list-edit">Aceptar</md-filled-button>
+                </div>
+            </div>
+            <label for="btn-edit" class="cerrar-modal"></label>
+        </div>
+
+        <!-- OPCIÓN DELETE LISTA -->
+        <div class="modal" id="modal-list-delete">
+            <div class="modal-content">
+                <span class="material-symbols-outlined">delete</span>
+                <h3>Borrar Lista</h3>
+                <p>¿Estás seguro(a) de que deseas borrar la lista?</p>
+                <p id="list-id-delete" style="display: none;"></p>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" class="btn-cancel"
+                                        data-target="modal-list-delete">Cancelar</md-outlined-button>
+                    <md-filled-button type="submit" class="btn-accept" id="delete-list"
+                                      data-target="modal-list-delete">Aceptar</md-filled-button>
+                </div>
+            </div>
+            <label for="btn-delete" class="cerrar-modal"></label>
+        </div>
+    </div>
+
+    <!-- MODAL LOADING RUTA -->
+    <div class="modal" id="modal-rute">
+        <div class="modal-content" id="modal-content-rute">
+            <h2>Calculando ruta...</h2>
+            <h6 style="font-weight: normal; letter-spacing: 0px; margin-top: 20px;">Por favor, espera mientras buscamos la ruta</h6>
+            <img src="/img/loading.png"
+                 alt="Un chico con gafas y una mochila parado en mitad de un mercado urbano mirando la ruta al siguiente supermercado en su móvil">
+            <div class="form-buttons" id="form-buttons-rute">
+                <!-- <button type="button" class="btn-cancel" id="btn-cancel-rute">Cancelar</button> -->
+                <md-outlined-button type="button" class="btn-cancel" id="btn-cancel-rute">Cancelar</md-outlined-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PREFERENCIA -->
+    <div class="modal" id="modal-preferencia">
+        <div class="modal-content" id="modal-content-preferencia">
+            <h1>Preferencias</h1>
+            <div class="column my-2" role="radiogroup" aria-label="Preferencias" id="radiogroup-preferencia">
+                <div class="radio-label">
+                    <md-radio aria-label="Precio" id="precio-radio" name="with-labels" touch-target="wrapper"
+                              ?disabled=${disabled}>
+                    </md-radio>
+                    <label for="precio-radio">Precio</label>
+                    <span class="sub-label">Busca los mejores precios</span>
+                </div>
+                <div class="radio-label">
+                    <md-radio aria-label="Distancia" id="distancia-radio" name="with-labels" touch-target="wrapper"
+                              ?disabled=${disabled}>
+                    </md-radio>
+                    <label for="distancia-radio">Distancia</label>
+                    <span class="sub-label">Busca la ruta más corta</span>
+                </div>
+                <div class="radio-label">
+                    <md-radio aria-label="Ambos" id="ambos-radio" name="with-labels" touch-target="wrapper"
+                              ?disabled=${disabled}>
+                    </md-radio>
+                    <label for="ambos-radio">Ambos</label>
+                    <span class="sub-label">Busca un resultado equilibrado</span>
+                </div>
+                <div id="slider">
+                    <input type="range" min="1" max="20" id="maxRateSlider">
+                    <p>Radio máximo de búsqueda: <span id="sliderValue">5</span></p>
+
+                    <script>
+                        // Get references to the slider and the span
+                        const slider = document.getElementById('maxRateSlider');
+                        const sliderValue = document.getElementById('sliderValue');
+
+                        // Function to update the displayed value
+                        function updateSliderValue() {
+                            // Update the span with the current value of the slider
+                            sliderValue.textContent = slider.value;
+                        }
+
+                        // Add an event listener to the slider
+                        slider.addEventListener('input', updateSliderValue);
+
+                        // Initialize the displayed value on page load
+                        updateSliderValue();
+                    </script>
+                </div>
+            </div>
+            <div class="form-buttons">
+                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-preferencia">Cancelar</md-outlined-button>
+                <md-filled-button type="submit" id="user-pref" data-target="modal-pref">Guardar</md-filled-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TEMA -->
+    <div class="modal" id="modal-tema">
+        <div class="modal-content" id="modal-content-tema">
+            <h1>Tema</h1>
+            <div class="container mt-5">
+                <input type="checkbox" checked data-toggle="toggle" data-on="Activo" data-off="Inactivo"
+                       data-onstyle="success" data-offstyle="danger">
+            </div>
+            <div class="form-buttons">
+                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-preferencia">Cancelar</md-outlined-button>
+                <md-filled-button type="submit" id="user-pref" data-target="modal-pref">Guardar</md-filled-button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COOKIES -->
+    <div class="modal" id="modal-cookies">
+        <div class="modal-content" id="modal-content-cookies">
+            <h1>Uso de Cookies</h1>
+            <p>
+                Este sitio web utiliza cookies para mejorar tu experiencia de navegación, personalizar contenido y
+                anuncios, ofrecer funciones de redes sociales y analizar el tráfico.
+                Puedes aceptar todas las cookies o configurar cuáles deseas permitir. Para más información, consulta
+                nuestra <a href="#politica-privacidad">Política de Privacidad</a>.
+            </p>
+            <div class="form-buttons">
+                <md-outlined-button type="button" id="deny-cookies" class="btn-cancel"
+                                    data-target="modal-cookies">Rechazar</md-outlined-button>
+                <md-filled-button type="submit" id="accept-cookies"
+                                  data-target="modal-cookies">Aceptar</md-filled-button>
+            </div>
+        </div>
+    </div>
+
+
+    <!--<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="createLocationToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <img src="..." class="rounded me-2" alt="...">
+                <strong class="me-auto">Bootstrap</strong>
+                <small>11 mins ago</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Ubicación añadida correctamente.
+            </div>
+        </div>
+    </div>-->
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="successToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <span class="material-symbols-outlined">check_small</span>
+                <div class="toast-body">
+                    
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="warningToast" class="toast align-items-center text-white bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <span class="material-symbols-outlined">warning</span>
+                <div class="toast-body">
+
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright © 2025 Rental Market. Todos los derechos reservados.</p>
+    </footer>
+
+    <!--<script>
+        const myFunction = () => {
+            document.querySelector("body").setAttribute("data-bs-theme", "dark");
+        }
+    </script>-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+    <!-- Bootstrap Toggle Plugin JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/js/bootstrap5-toggle.jquery.min.js"></script>
+    <!-- Bootstrap Darkmode Plugin JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/js/bs-darkmode.jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/mapbox-config.js"></script>
+    <script type="module" src="js/home.js"></script>
+
+</body>
+
+</html>
