@@ -9,7 +9,7 @@ El proyecto reúne un crawler de productos, una aplicación web con MariaDB y al
 ```text
 TFG/
 ├── bd_dumps/       Copias SQL de la base de datos
-├── Crawler/        Crawler Java: código fuente y clases compiladas
+├── crawler/        Crawler Java: código fuente y clases compiladas
 └── node_mariadb/   Aplicación web, API, algoritmos y pruebas
 ```
 
