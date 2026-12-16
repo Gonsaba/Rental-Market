@@ -90,6 +90,9 @@ npm test
 
 Los volcados SQL de `bd_dumps/` pueden contener datos de prueba. Antes de compartirlos o sustituirlos, comprueba que no incluyan datos personales reales ni credenciales.
 
-## Licencia
+## Licencia y marca
 
-El repositorio no incluye un archivo `LICENSE`. El archivo `node_mariadb/package.json` declara ISC para el paquete Node.js; confirma la licencia aplicable al proyecto completo antes de reutilizar o redistribuir el proyecto.
+El código original se distribuye bajo la licencia [MIT](LICENSE). Conserva el aviso de copyright y el texto de la licencia al redistribuir copias o partes sustanciales del software.
+
+El nombre «Rental Market» y los logotipos se rigen por la [política de marca](TRADEMARK.md). La licencia del código no concede derechos de marca. Los materiales y dependencias de terceros conservan sus propias licencias.
+5f51ff8 (Add MIT license and Rental Market trademark policy)
