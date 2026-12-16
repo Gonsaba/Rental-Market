@@ -67,7 +67,7 @@ Edita `public/js/mapbox-config.js` y añade un token público de Mapbox restring
 
 ## Crawler y algoritmos
 
-- El punto de entrada del crawler Java es `Crawler/src/App.java`. Para ejecutarlo fuera de un IDE, añade al classpath Selenium, Jsoup y el controlador JDBC de MariaDB. El crawler lee `DB_URL`, `DB_USER` y `DB_PASSWORD` del entorno del proceso.
+- El punto de entrada del crawler Java es `crawler/src/App.java`. Para ejecutarlo fuera de un IDE, añade al classpath Selenium, Jsoup y el controlador JDBC de MariaDB. El crawler lee `DB_URL`, `DB_USER` y `DB_PASSWORD` del entorno del proceso.
 - Los algoritmos Python están en `node_mariadb/public/voraz/`. Leen `DB_HOST`, `DB_USER`, `DB_PASSWORD` y `DB_NAME` del entorno. Si se ejecutan como procesos hijos del servidor Node, heredan las variables cargadas por la aplicación.
 - `node_mariadb/public/voraz/alg_voraz.java` usa el algoritmo Java y sus dependencias externas deben añadirse al classpath.
 
@@ -92,4 +92,4 @@ Los volcados SQL de `bd_dumps/` pueden contener datos de prueba. Antes de compar
 
 ## Licencia
 
-El repositorio no incluye un archivo `LICENSE`. El archivo `node_mariadb/package.json` declara ISC para el paquete Node.js; confirma la licencia aplicable al TFG completo antes de reutilizar o redistribuir el proyecto.
+El repositorio no incluye un archivo `LICENSE`. El archivo `node_mariadb/package.json` declara ISC para el paquete Node.js; confirma la licencia aplicable al proyecto completo antes de reutilizar o redistribuir el proyecto.
