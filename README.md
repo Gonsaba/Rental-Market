@@ -92,7 +92,18 @@ Los volcados SQL de `bd_dumps/` pueden contener datos de prueba. Antes de compar
 
 ## Licencia y marca
 
-El código original se distribuye bajo la licencia [MIT](LICENSE). Conserva el aviso de copyright y el texto de la licencia al redistribuir copias o partes sustanciales del software.
+### Licencia MIT
 
-El nombre «Rental Market» y los logotipos se rigen por la [política de marca](TRADEMARK.md). La licencia del código no concede derechos de marca. Los materiales y dependencias de terceros conservan sus propias licencias.
-5f51ff8 (Add MIT license and Rental Market trademark policy)
+El código original de este proyecto se distribuye bajo la licencia [MIT](LICENSE), una licencia de código abierto y uso gratuito.
+
+La licencia permite usar, copiar, modificar, distribuir, sublicenciar y vender el software, también con fines comerciales.
+
+Al distribuir copias o partes sustanciales del software, se deben incluir el aviso de copyright y el texto de la licencia MIT. La licencia no obliga a publicar el código de las modificaciones.
+
+El software se proporciona tal cual, sin garantías. Consulta [LICENSE](LICENSE) para conocer las condiciones completas y la limitación de responsabilidad. Las dependencias y los materiales de terceros conservan sus propias licencias.
+
+### Nombre y logotipos
+
+La licencia MIT del código no concede derechos de marca sobre el nombre «Rental Market» ni sobre los logotipos del proyecto. Consulta la [política de marca](TRADEMARK.md) para conocer las pautas de uso.
+
+Esta política no acredita un registro de marca. El registro, si procede, requiere una solicitud independiente ante la oficina correspondiente.
